@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   var KEY = 'mk-consent';
-  var GC = 'https://modernkonstrukt.goatcounter.com/count', GCSRC = '//gc.zgo.at/count.js';
+  var GC = 'https://modernkonstrukt.goatcounter.com/count', GCSRC = 'https://gc.zgo.at/count.v5.js',
+    /* rögzített verzió ujjlenyomata: ha a fájlt módosítják, a böngésző nem futtatja */
+    GCSRI = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
   var PIXEL_ID = '1729964652028619';
   var CSS = '.ck{position:fixed;left:16px;bottom:16px;z-index:90;max-width:440px;background:#111311;color:#E4E7E5;padding:20px 22px;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5}.ck[hidden]{display:none}.ck h2{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff}.ck p{margin:0 0 14px;color:#E4E7E5}.ck a{color:#9CC077}.ck-b{display:flex;gap:8px;flex-wrap:wrap}.ck-b button{min-height:44px;padding:0 16px;border:1px solid #5F6461;background:transparent;color:#fff;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.ck-b button.pri{background:#3F7A2A;border-color:#3F7A2A}.ck-b button:hover{border-color:#9CC077}.ck-opts{margin:0 0 14px;padding:12px 0;border-block:1px solid #2A2E2B}.ck-opts[hidden]{display:none}.ck-opts label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}.ck-opts label:last-child{margin:0}.ck-opts input{margin:3px 0 0;width:18px;height:18px;accent-color:#3F7A2A;flex:none}.ck-opts b{display:block;color:#fff}.ck-opts span{color:#B9BEBA;font-size:13px}@media (max-width:720px){.ck{left:8px;right:8px;bottom:66px;max-width:none;max-height:calc(100vh - 80px);overflow:auto}}';
 
@@ -24,7 +26,7 @@
   function loadStats() {
     if (loadedStats) return; loadedStats = true;
     var s = document.createElement('script');
-    s.async = true; s.setAttribute('data-goatcounter', GC); s.src = GCSRC;
+    s.async = true; s.setAttribute('data-goatcounter', GC); s.integrity = GCSRI; s.crossOrigin = 'anonymous'; s.src = GCSRC;
     document.head.appendChild(s);
   }
   function loadPixel() {

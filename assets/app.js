@@ -31,15 +31,19 @@
   });
   town.addEventListener('input', function () { st.town = town.value; });
 
+  var btn = $('.lp-submit', lead), honey = $('#lpHoney'), busy = false;
   lead.addEventListener('submit', function (e) {
     e.preventDefault();
-    var digits = phone.value.replace(/\D/g, '').length >= 8;
+    if (busy) return;
+    var n = phone.value.replace(/\D/g, '').length, digits = n >= 8 && n <= 15;
     if (!digits || !consent.checked) { err.hidden = false; phone.classList.toggle('bad', !digits); return; }
-    err.hidden = true; phone.classList.remove('bad');
-    var btn = $('.lp-submit', lead); btn.disabled = true;
-    sendErr.hidden = true; show('q');
-    window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: 'hero – telefonszám', telefon: phone.value.trim() }, function (okSend) {
-      btn.disabled = false; if (!okSend) sendErr.hidden = false;
+    err.hidden = true; sendErr.hidden = true; phone.classList.remove('bad');
+    if (honey && honey.value) { show('done'); return; }   // robot töltötte ki: nem küldjük el
+    busy = btn.disabled = true;
+    /* csak sikeres küldés után lépünk tovább, hogy ajánlatkérés ne veszhessen el észrevétlenül */
+    window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: 'hero – telefonszám', telefon: phone.value.trim() }, function (ok) {
+      busy = btn.disabled = false;
+      if (ok) show('q'); else sendErr.hidden = false;
     });
   });
 
@@ -77,7 +81,15 @@
     };
     list.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { hold = true; setStep(+b.getAttribute('data-i')); } });
     setStep(0);
-    if (!reduce) setInterval(function () { if (!hold) setStep((P + 1) % 4); }, 3800);
+    /* automatikus léptetés csak akkor, ha a szekció látszik */
+    if (!reduce && 'IntersectionObserver' in window) {
+      var timer = null;
+      new IntersectionObserver(function (en) {
+        var vis = en[en.length - 1].isIntersecting;
+        if (vis && !timer) timer = setInterval(function () { if (!hold && !document.hidden) setStep((P + 1) % 4); }, 3800);
+        if (!vis && timer) { clearInterval(timer); timer = null; }
+      }).observe(list);
+    }
   }
 
   /* ---------- képnagyítás (lightbox) ---------- */

@@ -2,6 +2,8 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://modernkonstrukt.goatcounter.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://modernkonstrukt.goatcounter.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; form-action 'self' https://www.facebook.com; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Álláslehetőségek – kőműves munkatársat keresünk | Modern Konstrukt</title>
 <meta name="description" content="Kőműves munkatársat keres a Modern Konstrukt Kft. Baján. Hosszú távú, folyamatos munka, változatos építési projektek, összetartó csapat, a munkába járás támogatása.">
@@ -15,13 +17,16 @@
 <meta property="og:description" content="Kőműves munkatársat keresünk. Hosszú távú munka, összetartó csapat, versenyképes jövedelem.">
 <meta property="og:image" content="https://www.modernkonstrukt.hu/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=202611261">
 <style>
+/* Inter Tight, saját tárhelyről; a tartalék betű méretei igazítva, hogy betöltéskor ne ugorjon a szöveg */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/inter-tight-hu.woff2) format('woff2');unicode-range:U+0150-0151,U+0170-0171}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight Tartalek';src:local('Arial'),local('Liberation Sans');font-weight:400 800;unicode-range:U+0000-20FF;size-adjust:94.4%;ascent-override:102.6%;descent-override:25.6%;line-gap-override:0%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#111311;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
+body{margin:0;background:#fff;color:#111311;font-family:'Inter Tight','Inter Tight Tartalek','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:2px solid #3F7A2A;outline-offset:3px}
 .top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px clamp(20px,4vw,48px)}
@@ -78,13 +83,13 @@ footer .nm b{color:#62A047}
 <body>
 
 <header class="top">
-  <a class="brand" href="./"><img src="assets/mark.png" alt=""><span>Modern<b>Konstrukt</b></span></a>
+  <a class="brand" href="./"><img src="assets/mark-s.webp" alt="" width="174" height="103"><span>Modern<b>Konstrukt</b></span></a>
   <a class="back" href="./">← Vissza a főoldalra</a>
 </header>
 
 <main>
 <section class="hero">
-  <img class="bg" src="assets/hero.webp" alt="" width="2000" height="1250">
+  <picture><source media="(max-width:720px)" srcset="assets/hero-mobil.webp"><img class="bg" src="assets/hero.webp" srcset="assets/hero-1400.webp 1400w, assets/hero.webp 2000w" sizes="100vw" alt="" width="2000" height="1250"></picture>
   <span class="eyebrow">Csatlakozz a csapatunkhoz</span>
   <h1>Álláslehe&shy;tőségek<span class="dot">.</span></h1>
   <p class="lead">Azon dolgozunk, hogy megrendelőink számára értékálló, magas színvonalú otthonokat építsünk. A minőségi munka alapja a szakértelem, a precizitás és az elkötelezett szakemberekből álló csapat.</p>
@@ -151,6 +156,6 @@ footer .nm b{color:#62A047}
   <div class="col"><a href="tel:+36305328127">+36 30 532 8127</a><a href="mailto:modern.konstrukt@gmail.com">modern.konstrukt@gmail.com</a></div>
   <div class="col"><a href="./">Főoldal</a><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a><a href="#" data-cookie-settings>Süti-beállítások</a><a href="adatkezelesi-tajekoztato.html#impresszum">Impresszum</a></div>
 </footer>
-<script src="assets/consent.js?v=202611261" defer></script>
+<script src="assets/consent.js?v=202612251" defer></script>
 </body>
 </html>
