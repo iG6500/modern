@@ -7,7 +7,8 @@
   var TYPE_LABEL = { haz: 'Családi ház', bovites: 'Bővítés', felujitas: 'Felújítás', kicsi: 'Kisebb épület' };
 
   /* ---------- ajánlatkérő panel ---------- */
-  var st = { type: 'haz', size: '', when: '', town: '' };
+  var DEF = $('#lpLead').getAttribute('data-default') || 'haz', SRC = $('#lpLead').getAttribute('data-forras') || 'hero';   // szolgáltatás-oldalon előre választott típus
+  var st = { type: DEF, size: '', when: '', town: '' };
   var lead = $('#lpLead'), q = $('#lpQ'), done = $('#lpDone');
   var phone = $('#lpPhone'), consent = $('#lpConsent'), err = $('#lpErr'), sendErr = $('#lpSendErr'), town = $('#lpTown');
   var phases = { lead: lead, q: q, done: done };
@@ -41,7 +42,7 @@
     if (honey && honey.value) { show('done'); return; }   // robot töltötte ki: nem küldjük el
     busy = btn.disabled = true;
     /* csak sikeres küldés után lépünk tovább, hogy ajánlatkérés ne veszhessen el észrevétlenül */
-    window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: 'hero – telefonszám', telefon: phone.value.trim() }, function (ok) {
+    window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: SRC + ' – telefonszám', telefon: phone.value.trim() }, function (ok) {
       busy = btn.disabled = false;
       if (ok) show('q'); else sendErr.hidden = false;
     });
@@ -52,16 +53,23 @@
       show('done');
       $('#lpSummary').textContent = [TYPE_LABEL[st.type], phone.value.trim(), st.size, st.when, st.town].filter(Boolean).join(' · ');
       if (st.size || st.when || st.town) {
-        window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: 'hero – kiegészítő kérdések', telefon: phone.value.trim(), alapterulet: st.size, mikorra: st.when, telepules: st.town }, function () {});
+        window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: SRC + ' – kiegészítő kérdések', telefon: phone.value.trim(), alapterulet: st.size, mikorra: st.when, telepules: st.town }, function () {});
       }
     });
   });
   $('#lpReset').addEventListener('click', function () {
-    st = { type: 'haz', size: '', when: '', town: '' };
+    st = { type: DEF, size: '', when: '', town: '' };
     phone.value = ''; consent.checked = false; town.value = ''; err.hidden = true; sendErr.hidden = true;
     $$('.mk-chip-s').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    setType('haz'); show('lead');
+    setType(DEF); show('lead');
   });
+
+  /* ---------- mobil menü ---------- */
+  var menu = $('.hd-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  }
 
   /* ---------- „négy lépés” folyamat ---------- */
   var list = $('#pgList');
