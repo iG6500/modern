@@ -9,7 +9,7 @@ a{color:#111311}a:hover{color:#3F7A2A}
 .mk h1,.mk h2,.mk h3,.mk p{margin:0}
 .mk input,.mk button{font:inherit}
 .mk ::placeholder{color:#8A8F8C}
-.mk-cap{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:500}
+.mk-cap{font-size:16px;font-weight:500}
 .mk-ul{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:4px;transition:color .2s,border-color .2s}
 .mk-btn{transition:background .2s,color .2s}
 .mk-dark:hover{background:#3F7A2A !important}
@@ -136,7 +136,7 @@ a{color:#111311}a:hover{color:#3F7A2A}
 /* nagyobb érintési felület a szöveges linkeknek */
 .mk-ul{position:relative}
 .mk-ul::after{content:"";position:absolute;inset:-11px -6px}
-@media (max-width:350px){.hd-menu summary{font-size:0;gap:0}.mk h1{font-size:28px !important}.mk-svc .mk-cap{letter-spacing:.06em}}
+@media (max-width:350px){.hd-menu summary{font-size:0;gap:0}.mk h1{font-size:28px !important}}
 .svc-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;color:#3F7A2A}
 @media (max-width:720px){
 .hd{min-height:64px;gap:12px}
@@ -197,3 +197,9 @@ a{color:#111311}a:hover{color:#3F7A2A}
 .mk-facts{grid-template-columns:1fr 1fr !important;padding:18px 0}
 .mk-facts>div{padding:18px 12px 18px 0 !important}
 }
+/* letisztított apró szövegek: normál írásmód, olvasható méret */
+.mk-lead,p.mk-cap{font-size:18px;text-wrap:pretty}
+.hd-nav .mk-cap{font-size:16px;letter-spacing:0}
+.mk .mk-btn.mk-cap,.mk .lp-submit,.mk .lp-send,.mk .lp-skip{font-size:16px;letter-spacing:0}
+.mk .mk-mbar .mk-cap{font-size:16px}
+.mk-ask{color:#3F7A2A;font-weight:600;text-decoration:underline;text-underline-offset:4px}
