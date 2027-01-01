@@ -185,3 +185,15 @@ a{color:#111311}a:hover{color:#3F7A2A}
 .sp-e div{display:flex;gap:8px;flex-wrap:wrap}
 .sp-e a{display:inline-flex;align-items:center;gap:20px;min-height:58px;padding:0 24px;color:#fff;text-decoration:none;font-weight:600}
 .sp-e a.mk-green{background:#3F7A2A}.sp-e a.t{border:1px solid #5F6461}
+/* mobil: kényelmes koppintási felület, tömörebb adatsor, űrlap-visszajelzés */
+.hd-logo{min-height:44px}
+.lp-ok,.lp-tel{padding:11px 0;margin:-11px 0}
+.sp-bc a{display:inline-block;padding:13px 0;margin:-13px 0}
+.lp-phase h2:focus{outline:0}
+@media (min-width:721px){.mk #top{padding-top:40px}}
+.lp-submit[aria-busy=true]{opacity:.75;cursor:progress}
+@media (max-width:1100px){.mk footer a:not(.mk-igzp){padding:9px 0}}
+@media (max-width:720px){
+.mk-facts{grid-template-columns:1fr 1fr !important;padding:18px 0}
+.mk-facts>div{padding:18px 12px 18px 0 !important}
+}

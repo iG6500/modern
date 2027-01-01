@@ -14,6 +14,14 @@
   var phases = { lead: lead, q: q, done: done };
 
   function show(name) { Object.keys(phases).forEach(function (k) { phases[k].hidden = k !== name; }); }
+  /* lépésváltás után az új cím kapja a fókuszt (képernyőolvasó), és a panel teteje maradjon látható */
+  function step(name) {
+    show(name);
+    var h = $('h2', phases[name]), panel = $('#ajanlat');
+    h.tabIndex = -1; h.focus({ preventScroll: true });
+    /* a magasságváltozás utáni görgetés-igazítást megvárjuk */
+    setTimeout(function () { if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView(); }, 60);
+  }
   function setType(t) {
     st.type = t;
     $$('#lpTypes .mk-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === t ? 'true' : 'false'); });
@@ -37,20 +45,29 @@
     e.preventDefault();
     if (busy) return;
     var n = phone.value.replace(/\D/g, '').length, digits = n >= 8 && n <= 15;
-    if (!digits || !consent.checked) { err.hidden = false; phone.classList.toggle('bad', !digits); return; }
-    err.hidden = true; sendErr.hidden = true; phone.classList.remove('bad');
+    phone.setAttribute('aria-invalid', String(!digits)); phone.classList.toggle('bad', !digits);
+    consent.setAttribute('aria-invalid', String(!consent.checked));
+    if (!digits || !consent.checked) {
+      err.textContent = [digits ? '' : phone.value.trim() ? 'Ellenőrizze a telefonszámot, például: 06 30 123 4567.' : 'Adja meg a telefonszámát, hogy vissza tudjuk hívni.',
+        consent.checked ? '' : 'Jelölje be, hogy elfogadja az adatkezelési tájékoztatót.'].filter(Boolean).join(' ');
+      err.hidden = false; sendErr.hidden = true;
+      (digits ? consent : phone).focus();
+      return;
+    }
+    err.hidden = true; sendErr.hidden = true;
     if (honey && honey.value) { show('done'); return; }   // robot töltötte ki: nem küldjük el
-    busy = btn.disabled = true;
+    busy = btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    var label = btn.innerHTML; btn.textContent = 'Küldés…';
     /* csak sikeres küldés után lépünk tovább, hogy ajánlatkérés ne veszhessen el észrevétlenül */
     window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: SRC + ' – telefonszám', telefon: phone.value.trim() }, function (ok) {
-      busy = btn.disabled = false;
-      if (ok) show('q'); else sendErr.hidden = false;
+      busy = btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = label;
+      if (ok) step('q'); else sendErr.hidden = false;
     });
   });
 
   $$('[data-finish]', q).forEach(function (b) {
     b.addEventListener('click', function () {
-      show('done');
+      step('done');
       $('#lpSummary').textContent = [TYPE_LABEL[st.type], phone.value.trim(), st.size, st.when, st.town].filter(Boolean).join(' · ');
       if (st.size || st.when || st.town) {
         window.MKLead.send({ tipus: TYPE_LABEL[st.type], forras: SRC + ' – kiegészítő kérdések', telefon: phone.value.trim(), alapterulet: st.size, mikorra: st.when, telepules: st.town }, function () {});
@@ -61,7 +78,7 @@
     st = { type: DEF, size: '', when: '', town: '' };
     phone.value = ''; consent.checked = false; town.value = ''; err.hidden = true; sendErr.hidden = true;
     $$('.mk-chip-s').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    setType(DEF); show('lead');
+    setType(DEF); step('lead');
   });
 
   /* ---------- mobil menü ---------- */
