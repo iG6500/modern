@@ -160,7 +160,6 @@ a{color:#111311}a:hover{color:#3F7A2A}
 .sp h1{font-weight:700;font-size:clamp(34px,4.3vw,66px);line-height:.98;letter-spacing:-.05em;text-transform:uppercase;text-wrap:balance}
 .sp-bc{font-size:14px;color:#D6DAD7}.sp-bc a{color:#fff}
 .sp-lead{max-width:44ch;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#F1F3F1}
-.sp-ill{position:absolute;right:12px;top:12px;z-index:1;padding:5px 9px;background:rgba(17,19,17,.72);color:#fff;font-size:12px}
 .sp-s{padding:clamp(64px,8vw,120px) clamp(20px,4vw,48px) 0}
 .sp-s h2{font-weight:700;font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.055em;text-transform:uppercase;margin:0 0 clamp(24px,3vw,44px);text-wrap:balance}
 .sp-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:32px clamp(32px,6vw,96px)}
